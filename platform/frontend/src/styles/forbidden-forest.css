@@ -1,0 +1,111 @@
+/**
+ * Forbidden Forest — dark mode theme variant for Archestra.
+ *
+ * Deep forest greens with firefly yellow accents.
+ * Toggle via Appearance settings → Theme variant → Forbidden Forest.
+ */
+
+.forbidden-forest {
+  /* Background — deep forest green */
+  --background: #0a1a0a;
+  --background-secondary: #0d1f0d;
+  --background-tertiary: #112211;
+
+  /* Foreground — warm parchment */
+  --foreground: #e8dcc8;
+
+  /* Accent — firefly yellow */
+  --accent: #c8e600;
+  --accent-hover: #d4f000;
+  --accent-muted: #8a9900;
+
+  /* Card surfaces with forest texture */
+  --card: #0f1f0f;
+  --card-hover: #132613;
+  --border: #1a3a1a;
+  --border-accent: #2a5a2a;
+
+  /* Primary — dark forest green */
+  --primary: #1a4a1a;
+  --primary-foreground: #c8e600;
+
+  /* Secondary */
+  --secondary: #142814;
+  --secondary-foreground: #b8d890;
+
+  /* Muted */
+  --muted: #1a3a1a;
+  --muted-foreground: #7a9a6a;
+
+  /* Destructive */
+  --destructive: #5a1a1a;
+  --destructive-foreground: #ff6b6b;
+
+  /* Popover */
+  --popover: #0f1f0f;
+  --popover-foreground: #e8dcc8;
+
+  /* Text */
+  --text-primary: #e8dcc8;
+  --text-secondary: #b8c898;
+  --text-muted: #7a9a6a;
+
+  /* Ring */
+  --ring: #c8e600;
+
+  /* Fog overlay effect */
+  --fog-color: rgba(10, 26, 10, 0.3);
+}
+
+/* Animated forest fog */
+.forbidden-forest::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 26, 10, 0.15) 0%,
+    rgba(200, 230, 0, 0.02) 40%,
+    rgba(10, 26, 10, 0.1) 100%
+  );
+  pointer-events: none;
+  z-index: 9999;
+  animation: fogDrift 8s ease-in-out infinite;
+}
+
+@keyframes fogDrift {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 0.9; }
+}
+
+/* Firefly glow on interactive elements */
+.forbidden-forest button:not(:disabled):hover,
+.forbidden-forest a:hover {
+  box-shadow: 0 0 8px rgba(200, 230, 0, 0.3);
+  transition: box-shadow 0.2s ease;
+}
+
+/* Custom scrollbar */
+.forbidden-forest ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.forbidden-forest ::-webkit-scrollbar-track {
+  background: #0a1a0a;
+}
+
+.forbidden-forest ::-webkit-scrollbar-thumb {
+  background: #2a5a2a;
+  border-radius: 4px;
+}
+
+.forbidden-forest ::-webkit-scrollbar-thumb:hover {
+  background: #3a7a3a;
+}
+
+/* Forest-themed focus ring */
+.forbidden-forest :focus-visible {
+  outline-color: #c8e600;
+  box-shadow: 0 0 0 2px rgba(200, 230, 0, 0.2);
+}
